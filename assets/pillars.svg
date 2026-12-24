@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 138" width="100%" height="138">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card 1 -->
+  <g transform="translate(0, 4)">
+    <rect x="1" y="1" width="286" height="128" rx="12" fill="url(#cardBg)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="1" y="1" width="286" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="20" y="34" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.5">01 // FULL-STACK</text>
+    <text x="20" y="64" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Web &amp; API Systems</text>
+    <text x="20" y="90" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">TypeScript · Next.js · Node.js</text>
+    <text x="20" y="110" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Modular monorepos &amp; OpenAPI contracts</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(306, 4)">
+    <rect x="1" y="1" width="286" height="128" rx="12" fill="url(#cardBg)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="1" y="1" width="286" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="20" y="34" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.5">02 // DESKTOP</text>
+    <text x="20" y="64" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Cross-Platform Apps</text>
+    <text x="20" y="90" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">macOS · Windows · CI/CD</text>
+    <text x="20" y="110" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Clean UX &amp; automated release pipelines</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(612, 4)">
+    <rect x="1" y="1" width="286" height="128" rx="12" fill="url(#cardBg)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="1" y="1" width="286" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="20" y="34" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.5">03 // AI &amp; AUTOMATION</text>
+    <text x="20" y="64" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Intelligent Tooling</text>
+    <text x="20" y="90" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Python · Pydantic · Shell</text>
+    <text x="20" y="110" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Workflow automation &amp; render pipelines</text>
+  </g>
+</svg>
