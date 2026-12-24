@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 124" width="100%" height="124">
+  <defs>
+    <linearGradient id="fadeL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#060a13" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#060a13" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#060a13" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060a13" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="clipBox">
+      <rect x="2" y="2" width="896" height="120" rx="15"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .row1 { animation: scrollLeft 18s linear infinite; }
+    .row2 { animation: scrollRight 21s linear infinite; }
+    @keyframes scrollLeft { from { transform: translateX(0px); } to { transform: translateX(-1040px); } }
+    @keyframes scrollRight { from { transform: translateX(-1040px); } to { transform: translateX(0px); } }
+    .pill { fill: #0d1526; stroke: #1e293b; stroke-width: 1.2; }
+    .label { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 1.4px; }
+  </style>
+
+  <!-- Container -->
+  <rect x="1" y="1" width="898" height="122" rx="16" fill="#060a13" stroke="#1e293b" stroke-width="1.5"/>
+
+  <g clip-path="url(#clipBox)">
+    <!-- ROW 1: Gliding Left (2 identical 1040px halves for seamless loop) -->
+    <g class="row1" transform="translate(0, 18)">
+      <!-- Half A -->
+      <g>
+        <rect x="0" y="0" width="120" height="36" rx="18" class="pill"/><circle cx="18" cy="18" r="3.5" fill="#38bdf8"/><text x="30" y="22" class="label">TYPESCRIPT</text>
+        <rect x="132" y="0" width="114" height="36" rx="18" class="pill"/><circle cx="150" cy="18" r="3.5" fill="#f8fafc"/><text x="162" y="22" class="label">NEXT.JS</text>
+        <rect x="258" y="0" width="102" height="36" rx="18" class="pill"/><circle cx="276" cy="18" r="3.5" fill="#22d3ee"/><text x="288" y="22" class="label">REACT</text>
+        <rect x="372" y="0" width="112" height="36" rx="18" class="pill"/><circle cx="390" cy="18" r="3.5" fill="#34d399"/><text x="402" y="22" class="label">NODE.JS</text>
+        <rect x="496" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="514" cy="18" r="3.5" fill="#60a5fa"/><text x="526" y="22" class="label">PYTHON</text>
+        <rect x="618" y="0" width="122" height="36" rx="18" class="pill"/><circle cx="636" cy="18" r="3.5" fill="#38bdf8"/><text x="648" y="22" class="label">PYDANTIC</text>
+        <rect x="752" y="0" width="116" height="36" rx="18" class="pill"/><circle cx="770" cy="18" r="3.5" fill="#34d399"/><text x="782" y="22" class="label">OPENAPI</text>
+        <rect x="880" y="0" width="148" height="36" rx="18" class="pill"/><circle cx="898" cy="18" r="3.5" fill="#facc15"/><text x="910" y="22" class="label">JAVASCRIPT</text>
+      </g>
+      <!-- Half B (duplicate shifted +1040px) -->
+      <g transform="translate(1040, 0)">
+        <rect x="0" y="0" width="120" height="36" rx="18" class="pill"/><circle cx="18" cy="18" r="3.5" fill="#38bdf8"/><text x="30" y="22" class="label">TYPESCRIPT</text>
+        <rect x="132" y="0" width="114" height="36" rx="18" class="pill"/><circle cx="150" cy="18" r="3.5" fill="#f8fafc"/><text x="162" y="22" class="label">NEXT.JS</text>
+        <rect x="258" y="0" width="102" height="36" rx="18" class="pill"/><circle cx="276" cy="18" r="3.5" fill="#22d3ee"/><text x="288" y="22" class="label">REACT</text>
+        <rect x="372" y="0" width="112" height="36" rx="18" class="pill"/><circle cx="390" cy="18" r="3.5" fill="#34d399"/><text x="402" y="22" class="label">NODE.JS</text>
+        <rect x="496" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="514" cy="18" r="3.5" fill="#60a5fa"/><text x="526" y="22" class="label">PYTHON</text>
+        <rect x="618" y="0" width="122" height="36" rx="18" class="pill"/><circle cx="636" cy="18" r="3.5" fill="#38bdf8"/><text x="648" y="22" class="label">PYDANTIC</text>
+        <rect x="752" y="0" width="116" height="36" rx="18" class="pill"/><circle cx="770" cy="18" r="3.5" fill="#34d399"/><text x="782" y="22" class="label">OPENAPI</text>
+        <rect x="880" y="0" width="148" height="36" rx="18" class="pill"/><circle cx="898" cy="18" r="3.5" fill="#facc15"/><text x="910" y="22" class="label">JAVASCRIPT</text>
+      </g>
+    </g>
+
+    <!-- ROW 2: Gliding Right (2 identical 1040px halves) -->
+    <g class="row2" transform="translate(0, 68)">
+      <!-- Half A -->
+      <g>
+        <rect x="0" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="18" cy="18" r="3.5" fill="#38bdf8"/><text x="30" y="22" class="label">DOCKER</text>
+        <rect x="122" y="0" width="164" height="36" rx="18" class="pill"/><circle cx="140" cy="18" r="3.5" fill="#22d3ee"/><text x="152" y="22" class="label">GITHUB ACTIONS</text>
+        <rect x="298" y="0" width="136" height="36" rx="18" class="pill"/><circle cx="316" cy="18" r="3.5" fill="#34d399"/><text x="328" y="22" class="label">PLAYWRIGHT</text>
+        <rect x="446" y="0" width="106" height="36" rx="18" class="pill"/><circle cx="464" cy="18" r="3.5" fill="#facc15"/><text x="476" y="22" class="label">VITEST</text>
+        <rect x="564" y="0" width="128" height="36" rx="18" class="pill"/><circle cx="582" cy="18" r="3.5" fill="#60a5fa"/><text x="594" y="22" class="label">MONOREPO</text>
+        <rect x="704" y="0" width="96" height="36" rx="18" class="pill"/><circle cx="722" cy="18" r="3.5" fill="#f97316"/><text x="734" y="22" class="label">PNPM</text>
+        <rect x="812" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="830" cy="18" r="3.5" fill="#34d399"/><text x="842" y="22" class="label">SHELL</text>
+        <rect x="934" y="0" width="94" height="36" rx="18" class="pill"/><circle cx="952" cy="18" r="3.5" fill="#38bdf8"/><text x="964" y="22" class="label">CI/CD</text>
+      </g>
+      <!-- Half B -->
+      <g transform="translate(1040, 0)">
+        <rect x="0" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="18" cy="18" r="3.5" fill="#38bdf8"/><text x="30" y="22" class="label">DOCKER</text>
+        <rect x="122" y="0" width="164" height="36" rx="18" class="pill"/><circle cx="140" cy="18" r="3.5" fill="#22d3ee"/><text x="152" y="22" class="label">GITHUB ACTIONS</text>
+        <rect x="298" y="0" width="136" height="36" rx="18" class="pill"/><circle cx="316" cy="18" r="3.5" fill="#34d399"/><text x="328" y="22" class="label">PLAYWRIGHT</text>
+        <rect x="446" y="0" width="106" height="36" rx="18" class="pill"/><circle cx="464" cy="18" r="3.5" fill="#facc15"/><text x="476" y="22" class="label">VITEST</text>
+        <rect x="564" y="0" width="128" height="36" rx="18" class="pill"/><circle cx="582" cy="18" r="3.5" fill="#60a5fa"/><text x="594" y="22" class="label">MONOREPO</text>
+        <rect x="704" y="0" width="96" height="36" rx="18" class="pill"/><circle cx="722" cy="18" r="3.5" fill="#f97316"/><text x="734" y="22" class="label">PNPM</text>
+        <rect x="812" y="0" width="110" height="36" rx="18" class="pill"/><circle cx="830" cy="18" r="3.5" fill="#34d399"/><text x="842" y="22" class="label">SHELL</text>
+        <rect x="934" y="0" width="94" height="36" rx="18" class="pill"/><circle cx="952" cy="18" r="3.5" fill="#38bdf8"/><text x="964" y="22" class="label">CI/CD</text>
+      </g>
+    </g>
+
+    <!-- Soft Edge Fade Masks -->
+    <rect x="0" y="0" width="76" height="124" fill="url(#fadeL)"/>
+    <rect x="824" y="0" width="76" height="124" fill="url(#fadeR)"/>
+  </g>
+</svg>
