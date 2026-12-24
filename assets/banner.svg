@@ -1,166 +1,210 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="100%" height="340">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#03050a"/>
-      <stop offset="50%" stop-color="#070d19"/>
-      <stop offset="100%" stop-color="#040b16"/>
+      <stop offset="0%" stop-color="#050711"/>
+      <stop offset="50%" stop-color="#0a0f22"/>
+      <stop offset="100%" stop-color="#100b20"/>
     </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#03050a" stop-opacity="0"/>
+    <radialGradient id="cyanGlow" cx="62%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#050711" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkGlow" cx="22%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#050711" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e2e8f0"/>
-      <stop offset="45%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#7dd3fc"/>
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#f472b6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="botBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="100%" stop-color="#cbd5e1"/>
     </linearGradient>
-    <linearGradient id="traceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.2"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.2"/>
-    </linearGradient>
-    <linearGradient id="scanLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.45"/>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#334155" fill-opacity="0.45"/>
     </pattern>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
 
   <style>
-    .orbit1 { transform-origin: 450px 168px; animation: spin1 22s linear infinite; }
-    .orbit2 { transform-origin: 450px 168px; animation: spin2 16s linear infinite reverse; }
-    .orbit3 { transform-origin: 450px 168px; animation: spin3 28s linear infinite; }
-    .flowL { stroke-dasharray: 44 260; animation: dashL 3.2s linear infinite; }
-    .flowR { stroke-dasharray: 44 260; animation: dashR 3.2s linear infinite; }
-    .flowSlow { stroke-dasharray: 28 220; animation: dashL 4.6s linear infinite; }
-    .pulse { animation: pulse 2s ease-in-out infinite; }
-    .scan { animation: scanY 6s ease-in-out infinite; }
+    .bob { animation: bob 3.4s ease-in-out infinite; }
+    .shadowPulse { transform-origin: 175px 274px; animation: shadowS 3.4s ease-in-out infinite; }
+    .blinkEyes { transform-origin: 175px 150px; animation: blinkE 3.8s ease-in-out infinite; }
+    .waveArm { transform-origin: 224px 206px; animation: wave 2s ease-in-out infinite; }
+    .orbit1 { transform-origin: 565px 168px; animation: spin 20s linear infinite; }
+    .orbit2 { transform-origin: 565px 168px; animation: spin 15s linear infinite reverse; }
+    .flowR { stroke-dasharray: 42 240; animation: dash 3s linear infinite; }
+    .tw1 { transform-origin: center; animation: tw 2.4s ease-in-out infinite; }
+    .tw2 { transform-origin: center; animation: tw 3.1s ease-in-out infinite 0.9s; }
+    .tw3 { transform-origin: center; animation: tw 2.7s ease-in-out infinite 1.6s; }
     .eq1 { animation: eq 1.1s ease-in-out infinite; transform-origin: bottom; }
     .eq2 { animation: eq 0.8s ease-in-out infinite 0.2s; transform-origin: bottom; }
-    .eq3 { animation: eq 1.3s ease-in-out infinite 0.1s; transform-origin: bottom; }
+    .eq3 { animation: eq 1.25s ease-in-out infinite 0.1s; transform-origin: bottom; }
     .eq4 { animation: eq 0.9s ease-in-out infinite 0.35s; transform-origin: bottom; }
-    .eq5 { animation: eq 1.2s ease-in-out infinite 0.15s; transform-origin: bottom; }
-    .eq6 { animation: eq 0.75s ease-in-out infinite 0.4s; transform-origin: bottom; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
 
-    @keyframes spin1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spin2 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spin3 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes dashL { from { stroke-dashoffset: 304; } to { stroke-dashoffset: 0; } }
-    @keyframes dashR { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 304; } }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    @keyframes scanY { 0%, 100% { transform: translateY(0px); opacity: 0.25; } 50% { transform: translateY(250px); opacity: 0.7; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes shadowS { 0%, 100% { transform: scaleX(1); opacity: 0.45; } 50% { transform: scaleX(0.8); opacity: 0.22; } }
+    @keyframes blinkE { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.12); } }
+    @keyframes wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-16deg); } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes dash { from { stroke-dashoffset: 282; } to { stroke-dashoffset: 0; } }
+    @keyframes tw { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
     @keyframes eq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
   </style>
 
-  <!-- Base Surface -->
+  <!-- Canvas -->
   <rect x="1" y="1" width="898" height="338" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="2" y="2" width="896" height="336" rx="17" fill="url(#grid)"/>
-  <rect x="2" y="2" width="896" height="336" rx="17" fill="url(#coreGlow)"/>
+  <rect x="2" y="2" width="896" height="336" rx="17" fill="url(#dots)"/>
+  <rect x="2" y="2" width="896" height="336" rx="17" fill="url(#cyanGlow)"/>
+  <rect x="2" y="2" width="896" height="336" rx="17" fill="url(#pinkGlow)"/>
 
-  <!-- Subtle Moving Horizontal Scanline -->
-  <rect x="30" y="42" width="840" height="1.5" fill="url(#scanLine)" class="scan"/>
-
-  <!-- Static Subtle Circuit Traces (Left & Right) -->
+  <!-- Right Side Circuit Traces with Glowing Pulses -->
   <g fill="none" stroke="#1e293b" stroke-width="1.2">
-    <path d="M 0 110 L 115 110 L 145 140 L 255 140"/>
-    <path d="M 0 168 L 220 168"/>
-    <path d="M 0 226 L 115 226 L 145 196 L 255 196"/>
-    <path d="M 900 110 L 785 110 L 755 140 L 645 140"/>
-    <path d="M 900 168 L 680 168"/>
-    <path d="M 900 226 L 785 226 L 755 196 L 645 196"/>
+    <path d="M 900 104 L 805 104 L 775 134 L 725 134"/>
+    <path d="M 900 168 L 765 168"/>
+    <path d="M 900 232 L 805 232 L 775 202 L 725 202"/>
   </g>
-
-  <!-- Animated Glowing Data Pulses Along Circuits -->
   <g fill="none" stroke="#38bdf8" stroke-width="2" filter="url(#glow)">
-    <path d="M 0 110 L 115 110 L 145 140 L 255 140" class="flowL"/>
-    <path d="M 0 168 L 220 168" class="flowSlow"/>
-    <path d="M 0 226 L 115 226 L 145 196 L 255 196" class="flowL"/>
-    <path d="M 900 110 L 785 110 L 755 140 L 645 140" class="flowL"/>
-    <path d="M 900 168 L 680 168" class="flowSlow"/>
-    <path d="M 900 226 L 785 226 L 755 196 L 645 196" class="flowL"/>
+    <path d="M 900 104 L 805 104 L 775 134 L 725 134" class="flowR"/>
+    <path d="M 900 232 L 805 232 L 775 202 L 725 202" stroke="#f472b6" class="flowR"/>
   </g>
 
-  <!-- Circuit Junction Nodes -->
-  <g fill="#38bdf8" filter="url(#glow)">
-    <circle cx="115" cy="110" r="2.5"/>
-    <circle cx="145" cy="140" r="2.5"/>
-    <circle cx="115" cy="226" r="2.5"/>
-    <circle cx="145" cy="196" r="2.5"/>
-    <circle cx="785" cy="110" r="2.5"/>
-    <circle cx="755" cy="140" r="2.5"/>
-    <circle cx="785" cy="226" r="2.5"/>
-    <circle cx="755" cy="196" r="2.5"/>
-  </g>
-
-  <!-- Kinetic 3D-Projected Orbital Wireframe Core -->
-  <g opacity="0.65">
-    <!-- Outer Dashed Ring -->
-    <circle cx="450" cy="168" r="126" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
-    <!-- Rotating Orbit 1 -->
+  <!-- Rotating Orbital Rings Behind Title -->
+  <g opacity="0.58">
     <g class="orbit1">
-      <ellipse cx="450" cy="168" rx="148" ry="54" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-opacity="0.45"/>
-      <circle cx="598" cy="168" r="4" fill="#38bdf8" filter="url(#glow)"/>
-      <circle cx="302" cy="168" r="2.5" fill="#7dd3fc"/>
+      <ellipse cx="565" cy="168" rx="165" ry="56" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-opacity="0.45"/>
+      <circle cx="730" cy="168" r="4" fill="#38bdf8" filter="url(#glow)"/>
     </g>
-    <!-- Rotating Orbit 2 -->
     <g class="orbit2">
-      <ellipse cx="450" cy="168" rx="148" ry="54" transform="rotate(60 450 168)" fill="none" stroke="#0ea5e9" stroke-width="1.1" stroke-opacity="0.4"/>
-      <circle cx="524" cy="40" r="3.5" fill="#22d3ee" filter="url(#glow)"/>
-    </g>
-    <!-- Rotating Orbit 3 -->
-    <g class="orbit3">
-      <ellipse cx="450" cy="168" rx="148" ry="54" transform="rotate(-60 450 168)" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
-      <circle cx="376" cy="296" r="3" fill="#38bdf8" filter="url(#glow)"/>
+      <ellipse cx="565" cy="168" rx="165" ry="56" transform="rotate(-35 565 168)" fill="none" stroke="#f472b6" stroke-width="1.1" stroke-opacity="0.4"/>
+      <circle cx="430" cy="105" r="3.5" fill="#f472b6" filter="url(#glow)"/>
     </g>
   </g>
 
-  <!-- Center Dark Glass Halo Behind Text for Crisp Readability -->
-  <ellipse cx="450" cy="168" rx="225" ry="74" fill="#050912" fill-opacity="0.72"/>
+  <!-- Twinkling 4-Point Kawaii Sparkles -->
+  <g fill="#7dd3fc" class="tw1" filter="url(#glow)">
+    <path d="M 74 96 Q 76 104 84 106 Q 76 108 74 116 Q 72 108 64 106 Q 72 104 74 96 Z"/>
+  </g>
+  <g fill="#f9a8d4" class="tw2" filter="url(#glow)">
+    <path d="M 278 86 Q 280 93 287 95 Q 280 97 278 104 Q 276 97 269 95 Q 276 93 278 86 Z"/>
+  </g>
+  <g fill="#38bdf8" class="tw3" filter="url(#glow)">
+    <path d="M 812 76 Q 814 82 820 84 Q 814 86 812 92 Q 810 86 804 84 Q 810 82 812 76 Z"/>
+  </g>
+  <g fill="#f472b6" class="tw1" filter="url(#glow)">
+    <path d="M 326 244 Q 327.5 249 333 250.5 Q 327.5 252 326 257 Q 324.5 252 319 250.5 Q 324.5 249 326 244 Z"/>
+  </g>
+
+  <!-- CUTE FLOATING CHIBI CYBER-BOT MASCOT (Left Centerpiece) -->
+  <!-- Ground Glow Shadow -->
+  <ellipse cx="175" cy="274" rx="44" ry="8" fill="#38bdf8" opacity="0.35" class="shadowPulse" filter="url(#glow)"/>
+
+  <g class="bob">
+    <!-- Tiny Speech Bubble -->
+    <g transform="translate(222, 74)">
+      <rect x="0" y="0" width="60" height="26" rx="13" fill="#0f172a" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="30" y="16.5" text-anchor="middle" fill="#fbcfe8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">hi! ✦</text>
+    </g>
+
+    <!-- Antenna -->
+    <line x1="175" y1="108" x2="175" y2="88" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="175" cy="84" r="6" fill="#f472b6" filter="url(#glow)"/>
+
+    <!-- Cute Headphones / Ears -->
+    <rect x="106" y="138" width="14" height="32" rx="7" fill="#38bdf8" filter="url(#glow)"/>
+    <rect x="230" y="138" width="14" height="32" rx="7" fill="#38bdf8" filter="url(#glow)"/>
+
+    <!-- Rounded Head -->
+    <rect x="117" y="108" width="116" height="84" rx="34" fill="url(#botBody)" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Glossy Dark Visor -->
+    <rect x="129" y="122" width="92" height="56" rx="22" fill="#070b16" stroke="#1e293b" stroke-width="1.2"/>
+
+    <!-- Expressive Blinking Eyes -->
+    <g class="blinkEyes" filter="url(#glow)">
+      <rect x="148" y="140" width="12" height="19" rx="6" fill="#38bdf8"/>
+      <rect x="190" y="140" width="12" height="19" rx="6" fill="#38bdf8"/>
+      <!-- Eye Highlights -->
+      <circle cx="152" cy="145" r="2.2" fill="#ffffff"/>
+      <circle cx="194" cy="145" r="2.2" fill="#ffffff"/>
+    </g>
+
+    <!-- Rosy Cute Cheeks -->
+    <ellipse cx="141" cy="162" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+    <ellipse cx="209" cy="162" rx="7" ry="4" fill="#f472b6" opacity="0.7"/>
+
+    <!-- Cute Little Smile -->
+    <path d="M 168 161 Q 175 168 182 161" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Floating Cute Body -->
+    <rect x="139" y="198" width="72" height="52" rx="22" fill="url(#botBody)" stroke="#e2e8f0" stroke-width="1.2"/>
+    <!-- Chest Core Badge -->
+    <rect x="155" y="212" width="40" height="22" rx="11" fill="#090e1c" stroke="#38bdf8" stroke-width="1"/>
+    <text x="175" y="226.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">&lt;/&gt;</text>
+
+    <!-- Left Resting Arm -->
+    <rect x="122" y="204" width="14" height="30" rx="7" fill="#e2e8f0" transform="rotate(14 129 219)"/>
+
+    <!-- Right Waving Arm -->
+    <g class="waveArm">
+      <rect x="214" y="196" width="14" height="32" rx="7" fill="#e2e8f0" transform="rotate(-38 221 212)"/>
+      <circle cx="231" cy="196" r="5" fill="#f472b6" opacity="0.85"/>
+    </g>
+  </g>
 
   <!-- Corner HUD Reticles -->
-  <path d="M 24 46 L 24 24 L 46 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 854 24 L 876 24 L 876 46" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 24 294 L 24 316 L 46 316" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 854 316 L 876 316 L 876 294" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 856 24 L 876 24 L 876 44" fill="none" stroke="#f472b6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 24 296 L 24 316 L 44 316" fill="none" stroke="#f472b6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 856 316 L 876 316 L 876 296" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
 
-  <!-- Top Telemetry Header -->
-  <circle cx="48" cy="42" r="4" fill="#22d3ee" class="pulse" filter="url(#glow)"/>
-  <text x="60" y="46" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.8">CORE.ACTIVE // @NTAN07-CMD</text>
-  <rect x="706" y="30" width="150" height="22" rx="11" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
-  <text x="781" y="44.5" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.6">BUILD · SHIP · SCALE</text>
+  <!-- Top Telemetry Row -->
+  <circle cx="48" cy="40" r="4" fill="#22d3ee" class="pulse" filter="url(#glow)"/>
+  <text x="60" y="44" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.6">ONLINE // @NTAN07-CMD</text>
+  <rect x="698" y="28" width="158" height="22" rx="11" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="777" y="42.5" text-anchor="middle" fill="#fbcfe8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.4">MINIMALIST · TECH ✦</text>
 
-  <!-- Main Editorial Title -->
-  <text x="450" y="162" text-anchor="middle" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="10">NHẬT TÂN</text>
+  <!-- Main Editorial Title (Right-Balanced) -->
+  <text x="565" y="156" text-anchor="middle" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="9">NHẬT TÂN</text>
 
-  <!-- Glowing Accent Bar -->
-  <rect x="295" y="178" width="310" height="2" rx="1" fill="url(#traceGrad)"/>
+  <!-- Cyan-to-Sakura Accent Bar -->
+  <rect x="405" y="172" width="320" height="2.2" rx="1.1" fill="url(#accentBar)"/>
 
   <!-- Subtitle -->
-  <text x="450" y="206" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" letter-spacing="4">DEV  //  FULL-STACK · DESKTOP · AI</text>
+  <text x="565" y="200" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" letter-spacing="3.5">DEV // FULL-STACK · DESKTOP · AI</text>
 
-  <!-- Bottom Left: Animated Live Telemetry Equalizer -->
-  <g transform="translate(46, 286)">
-    <rect x="0" y="0" width="4" height="18" rx="2" fill="#38bdf8" class="eq1"/>
-    <rect x="8" y="0" width="4" height="18" rx="2" fill="#0ea5e9" class="eq2"/>
-    <rect x="16" y="0" width="4" height="18" rx="2" fill="#38bdf8" class="eq3"/>
-    <rect x="24" y="0" width="4" height="18" rx="2" fill="#7dd3fc" class="eq4"/>
-    <rect x="32" y="0" width="4" height="18" rx="2" fill="#0ea5e9" class="eq5"/>
-    <rect x="40" y="0" width="4" height="18" rx="2" fill="#38bdf8" class="eq6"/>
-    <text x="56" y="13" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6">SIGNAL: NOMINAL</text>
+  <!-- Cute Minimalist Tag Pills -->
+  <g transform="translate(390, 218)">
+    <rect x="0" y="0" width="112" height="26" rx="13" fill="#0c1324" stroke="#1e293b" stroke-width="1"/>
+    <text x="56" y="16.5" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">✦ minimalist</text>
+
+    <rect x="122" y="0" width="104" height="26" rx="13" fill="#0c1324" stroke="#1e293b" stroke-width="1"/>
+    <text x="174" y="16.5" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">⚡ clean code</text>
+
+    <rect x="236" y="0" width="114" height="26" rx="13" fill="#0c1324" stroke="#3b1d36" stroke-width="1"/>
+    <text x="293" y="16.5" text-anchor="middle" fill="#fbcfe8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">♡ cozy tech</text>
   </g>
 
-  <!-- Bottom Right: Precision Metadata -->
-  <text x="854" y="299" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6">MINIMALIST DESIGN · HIGH-SIGNAL ENGINEERING</text>
+  <!-- Bottom Equalizer & Cozy Tagline -->
+  <g transform="translate(46, 288)">
+    <rect x="0" y="0" width="4" height="16" rx="2" fill="#38bdf8" class="eq1"/>
+    <rect x="8" y="0" width="4" height="16" rx="2" fill="#f472b6" class="eq2"/>
+    <rect x="16" y="0" width="4" height="16" rx="2" fill="#38bdf8" class="eq3"/>
+    <rect x="24" y="0" width="4" height="16" rx="2" fill="#7dd3fc" class="eq4"/>
+    <text x="40" y="12" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.4">VIBES: CODING &amp; CREATING</text>
+  </g>
+  <text x="854" y="300" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.4">HIGH-SIGNAL ENGINEERING · MADE WITH ♡</text>
 </svg>
